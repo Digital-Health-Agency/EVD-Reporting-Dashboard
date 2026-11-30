@@ -79,9 +79,16 @@ export default function ChatWidget() {
       {open ? (
         <aside className="chat-panel" aria-label="Surveillance assistant">
           <header className="chat-panel__header">
-            <div>
-              <p className="chat-panel__title">Surveillance Assistant</p>
-              <p className="chat-panel__subtitle">Guidelines &amp; live dashboard figures</p>
+            <div className="chat-panel__identity">
+              <span className="chat-panel__avatar" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 8V4H8" /><rect x="4" y="8" width="16" height="12" rx="2" /><path d="M2 14h2M20 14h2" /><circle cx="9" cy="14" r="0.5" fill="currentColor" /><circle cx="15" cy="14" r="0.5" fill="currentColor" />
+                </svg>
+              </span>
+              <div>
+                <p className="chat-panel__title">Surveillance Assistant</p>
+                <p className="chat-panel__subtitle"><span className="chat-panel__dot" aria-hidden="true"></span>Guidelines &amp; live dashboard figures</p>
+              </div>
             </div>
             <button
               type="button"
@@ -102,7 +109,13 @@ export default function ChatWidget() {
                 <div className="chat-bubble__text">{renderAnswer(message.answer)}</div>
               </div>
             ))}
-            {busy ? <div className="chat-bubble chat-bubble--assistant chat-bubble--typing">Thinking…</div> : null}
+            {busy ? (
+              <div className="chat-bubble chat-bubble--assistant chat-bubble--typing">
+                <span className="chat-dots" aria-label="Assistant is typing">
+                  <i></i><i></i><i></i>
+                </span>
+              </div>
+            ) : null}
           </div>
 
           <form className="chat-panel__form" onSubmit={send}>
@@ -113,8 +126,15 @@ export default function ChatWidget() {
               placeholder="Ask about indicators or live figures…"
               aria-label="Ask the surveillance assistant"
             />
-            <button type="submit" className="btn btn--primary" disabled={busy || !input.trim()}>
-              Send
+            <button
+              type="submit"
+              className="chat-panel__send"
+              disabled={busy || !input.trim()}
+              aria-label="Send message"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z" /><path d="M22 2 11 13" />
+              </svg>
             </button>
           </form>
         </aside>
